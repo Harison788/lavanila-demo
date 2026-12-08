@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="active">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div class="py-12">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <form method="POST" action="exports.html" class="bg-white p-6 shadow rounded">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <div class="mb-4"><label class="block text-sm font-medium text-gray-700">code_export</label><input type="text" name="code_export" value="" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" /></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700">date_export</label><input type="date" name="date_export" value="" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" /></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-gray-700">destination</label><input type="text" name="destination" value="" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" /></div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Lots marques</label>
+                    <select name="lot_ids[]" multiple class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                        <option value="2">LOT-2026-002</option><option value="3">LOT-2026-003</option><option value="7">LOT-2026-007</option>                    </select>
+                </div>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div class="app-card" style="max-width:720px;">
+        <form method="POST" action="activites.html">
+            <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+                            <div class="app-field">
+                    <label for="date_activite">Date activite</label>
+                    <input id="date_activite" type="text" name="date_activite" value="">
+                </div>
+                            <div class="app-field">
+                    <label for="type">Type</label>
+                    <input id="type" type="text" name="type" value="">
+                </div>
+                            <div class="app-field">
+                    <label for="description">Description</label>
+                    <input id="description" type="text" name="description" value="">
+                </div>
+                            <div class="app-field">
+                    <label for="cout">Cout</label>
+                    <input id="cout" type="text" name="cout" value="">
+                </div>
+                            <div class="app-field">
+                    <label for="campagne_id">Campagne id</label>
+                    <input id="campagne_id" type="text" name="campagne_id" value="">
+                </div>
+            
+            <div style="display:flex;gap:10px;margin-top:22px;">
+                <button class="app-btn" type="submit">Enregistrer</button>
+                <a class="app-btn app-btn-light" href="activites.html">Annuler</a>
+            </div>
+        </form>
+    </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+        <div>
+            <h3 style="margin:0;color:#4a2c17;">Liste des recoltes</h3>
+            <p style="margin:4px 0 0;color:#7a6a5f;font-size:13px;">6 élément(s) enregistré(s).</p>
+        </div>
+                    <a href="recoltes-create.html" class="app-btn">+ Nouveau</a>
+            </div>
+
+    <div class="app-card" style="padding:0;overflow-x:auto;">
+        <table class="app-table">
+            <thead>
+                <tr>
+                                            <th>date recolte</th>
+                                            <th>quantite</th>
+                                            <th>unite</th>
+                                            <th>campagne id</th>
+                                            <th>parcelle id</th>
+                                        <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/11/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    64.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    4
+                                                            </td>
+                                                    <td>
+                                                                                                    4
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recoltes-4.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/4/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recoltes-4.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/11/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    112.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    5
+                                                            </td>
+                                                    <td>
+                                                                                                    5
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recoltes-5.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/5/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recoltes-5.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/11/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    62.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    6
+                                                            </td>
+                                                    <td>
+                                                                                                    6
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="/recoltes/6" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/6/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="/recoltes/6" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/09/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    95.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    2
+                                                            </td>
+                                                    <td>
+                                                                                                    2
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recoltes-2.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/2/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recoltes-2.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/10/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    80.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    3
+                                                            </td>
+                                                    <td>
+                                                                                                    3
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recoltes-3.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/3/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recoltes-3.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    08/10/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    120.00
+                                                            </td>
+                                                    <td>
+                                                                                                    kg
+                                                            </td>
+                                                    <td>
+                                                                                                    1
+                                                            </td>
+                                                    <td>
+                                                                                                    1
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recoltes-1.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recoltes/1/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recoltes-1.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:18px;"></div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

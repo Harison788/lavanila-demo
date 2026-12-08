@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="active">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div class="app-grid app-grid-2" style="margin-bottom:22px;">
+        <div class="app-card">
+            <h3 style="margin:0 0 8px;color:#4a2c17;">Rapport de traçabilité d’un lot</h3>
+            <p style="margin:0 0 14px;color:#7a6a5f;font-size:13px;">
+                Génère le parcours complet d’un lot : parcelle, récolte, étapes, affinage, contrôles qualité, marquage et exports.
+            </p>
+
+                            <form method="POST" action="/rapports/lots">
+                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+                        <label style="flex:1;min-width:220px;">
+                            <span style="display:block;font-size:12px;font-weight:800;color:#7a6a5f;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Lot</span>
+                            <select name="lot_id" required style="width:100%;padding:10px 12px;border:1px solid #d9cbbd;border-radius:10px;background:#fff;">
+                                                                    <option value="1">LOT-2026-001</option>
+                                                                    <option value="2">LOT-2026-002</option>
+                                                                    <option value="3">LOT-2026-003</option>
+                                                                    <option value="4">LOT-2026-004</option>
+                                                                    <option value="5">LOT-2026-005</option>
+                                                                    <option value="6">LOT-2026-006</option>
+                                                                    <option value="7">LOT-2026-007</option>
+                                                            </select>
+                        </label>
+                        <button type="submit" class="app-btn">Générer un rapport</button>
+                    </div>
+                </form>
+                    </div>
+
+                    <div class="app-card">
+                <h3 style="margin:0 0 8px;color:#4a2c17;">Bilan de campagne</h3>
+                <p style="margin:0 0 14px;color:#7a6a5f;font-size:13px;">
+                    Génère le poids récolté, le rendement vert/sec, les dépenses, recettes, marge et le taux de conformité.
+                </p>
+
+                                    <form method="POST" action="/rapports/campagnes">
+                        <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+                            <label style="flex:1;min-width:220px;">
+                                <span style="display:block;font-size:12px;font-weight:800;color:#7a6a5f;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Campagne</span>
+                                <select name="campagne_id" required style="width:100%;padding:10px 12px;border:1px solid #d9cbbd;border-radius:10px;background:#fff;">
+                                                                            <option value="1">Campagne Lavanila 2026</option>
+                                                                            <option value="3">Campagne Lavanila 2026 - Est</option>
+                                                                            <option value="4">Campagne Lavanila 2026 - PAR-004</option>
+                                                                            <option value="5">Campagne Lavanila 2026 - PAR-005</option>
+                                                                            <option value="6">Campagne Lavanila 2026 - PAR-006</option>
+                                                                            <option value="2">Campagne Lavanila 2026 - Sud</option>
+                                                                    </select>
+                            </label>
+                            <button type="submit" class="app-btn">Générer un rapport</button>
+                        </div>
+                    </form>
+                            </div>
+            </div>
+
+    <div class="app-card" style="padding:0;overflow-x:auto;">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Objet</th>
+                    <th>Statut</th>
+                    <th>Demandé le</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td colspan="5" style="text-align:center;color:#7a6a5f;">Aucun rapport pour le moment.</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:18px;"></div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

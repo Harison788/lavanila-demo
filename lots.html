@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="active">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+        <div>
+            <h3 style="margin:0;color:#4a2c17;">Liste des lots</h3>
+            <p style="margin:4px 0 0;color:#7a6a5f;font-size:13px;">7 élément(s) enregistré(s).</p>
+        </div>
+                    <a href="lots-create.html" class="app-btn">+ Nouveau</a>
+            </div>
+
+    <div class="app-card" style="margin-bottom:18px;">
+        <form method="GET" action="lots.html" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;">
+            <div class="app-field" style="margin:0;">
+                <label for="code">Code</label>
+                <input id="code" type="text" name="code" value="" placeholder="LOT-...">
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut">
+                    <option value="">Tous</option>
+                                            <option value="cree" >Cree</option>
+                                            <option value="marque" >Marque</option>
+                                            <option value="exporte" >Exporte</option>
+                                    </select>
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="qualite">Qualité</label>
+                <select id="qualite" name="qualite">
+                    <option value="">Toutes</option>
+                                            <option value="grade_a" >grade_a</option>
+                                            <option value="standard" >standard</option>
+                                    </select>
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="parcelle_id">Parcelle</label>
+                <select id="parcelle_id" name="parcelle_id">
+                    <option value="">Toutes</option>
+                                            <option value="5" >
+                            PAR-005 - Parcelle Centre
+                        </option>
+                                            <option value="3" >
+                            PAR-003 - Parcelle Est
+                        </option>
+                                            <option value="6" >
+                            PAR-006 - Parcelle Est 2
+                        </option>
+                                            <option value="1" >
+                            PAR-001 - Parcelle Nord
+                        </option>
+                                            <option value="4" >
+                            PAR-004 - Parcelle Ouest
+                        </option>
+                                            <option value="2" >
+                            PAR-002 - Parcelle Sud
+                        </option>
+                                    </select>
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="date_debut">Du</label>
+                <input id="date_debut" type="date" name="date_debut" value="">
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="date_fin">Au</label>
+                <input id="date_fin" type="date" name="date_fin" value="">
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="sort">Tri</label>
+                <select id="sort" name="sort">
+                                            <option value="date_creation" selected>Date</option>
+                                            <option value="code_lot" >Code</option>
+                                            <option value="quantite" >Quantité</option>
+                                            <option value="qualite" >Qualité</option>
+                                            <option value="statut" >Statut</option>
+                                    </select>
+            </div>
+            <div class="app-field" style="margin:0;">
+                <label for="dir">Ordre</label>
+                <select id="dir" name="dir">
+                    <option value="desc" selected>Décroissant</option>
+                    <option value="asc" >Croissant</option>
+                </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="app-btn">Filtrer</button>
+                <a href="lots.html" class="app-btn app-btn-light">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="app-card" style="padding:0;overflow-x:auto;margin-bottom:18px;">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Parcelle</th>
+                    <th>Quantité</th>
+                    <th>Qualité</th>
+                    <th>Date création</th>
+                    <th>Statut</th>
+                    <th>Exportabilité</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td><strong>LOT-2026-001</strong></td>
+                        <td>PAR-001</td>
+                        <td>50.00</td>
+                        <td>grade_a</td>
+                        <td>08/10/2026</td>
+                        <td>Cree</td>
+                        <td>
+                                                            <span class="lot-status-pending">09/11/2026</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-1.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-1-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/1/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-1.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/1/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-002</strong></td>
+                        <td>PAR-004</td>
+                        <td>42.00</td>
+                        <td>grade_a</td>
+                        <td>08/10/2026</td>
+                        <td>Marque</td>
+                        <td>
+                                                            <span class="lot-status-ready">Prêt</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-2.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-2-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/2/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-2.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/2/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-003</strong></td>
+                        <td>PAR-005</td>
+                        <td>38.00</td>
+                        <td>grade_a</td>
+                        <td>08/10/2026</td>
+                        <td>Marque</td>
+                        <td>
+                                                            <span class="lot-status-ready">Prêt</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-3.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-3-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/3/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-3.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/3/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-004</strong></td>
+                        <td>PAR-006</td>
+                        <td>55.00</td>
+                        <td>standard</td>
+                        <td>08/10/2026</td>
+                        <td>Cree</td>
+                        <td>
+                                                            <span class="lot-status-pending">08/04/2027</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-4.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-4-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/4/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-4.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/4/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-005</strong></td>
+                        <td>PAR-004</td>
+                        <td>30.00</td>
+                        <td>grade_a</td>
+                        <td>08/10/2026</td>
+                        <td>Exporte</td>
+                        <td>
+                                                            <span class="lot-status-pending">09/11/2026</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-5.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-5-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/5/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-5.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/5/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-006</strong></td>
+                        <td>PAR-005</td>
+                        <td>47.00</td>
+                        <td>standard</td>
+                        <td>08/10/2026</td>
+                        <td>Cree</td>
+                        <td>
+                                                            <span class="lot-status-pending">08/04/2027</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-6.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-6-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/6/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-6.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/6/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>LOT-2026-007</strong></td>
+                        <td>PAR-006</td>
+                        <td>25.00</td>
+                        <td>grade_a</td>
+                        <td>08/10/2026</td>
+                        <td>Marque</td>
+                        <td>
+                                                            <span class="lot-status-ready">Prêt</span>
+                                                    </td>
+                        <td style="white-space:nowrap;">
+                            <a href="lots-7.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                            <a href="lots-7-tracabilite.html" class="auth-link" style="margin-right:10px;">Traçabilité</a>
+                                                            <a href="/lots/7/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="lots-7.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                        <form method="POST" action="/lots/7/marquer" style="display:inline;margin-left:8px;">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <button type="submit" style="border:0;background:none;color:#2f6b45;font-weight:800;font-size:13px;cursor:pointer;">Marquer</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:18px;"></div>
+
+    <div class="app-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;">
+        <div class="app-card">
+            <h3 style="margin:0 0 12px;color:#4a2c17;">Lots bientôt prêts</h3>
+                            <ul style="margin:0;padding-left:18px;">
+                                            <li style="margin-bottom:6px;">
+                            <strong>LOT-2026-001</strong>
+                            — prévu le 09/11/2026
+                        </li>
+                                    </ul>
+                    </div>
+        <div class="app-card">
+            <h3 style="margin:0 0 12px;color:#4a2c17;">Lots bloqués avant export</h3>
+                            <ul style="margin:0;padding-left:18px;">
+                                            <li style="margin-bottom:6px;">
+                            <strong>LOT-2026-001</strong>
+                                                            — prévu le 09/11/2026
+                                                    </li>
+                                            <li style="margin-bottom:6px;">
+                            <strong>LOT-2026-004</strong>
+                                                            — prévu le 08/04/2027
+                                                    </li>
+                                            <li style="margin-bottom:6px;">
+                            <strong>LOT-2026-006</strong>
+                                                            — prévu le 08/04/2027
+                                                    </li>
+                                    </ul>
+                    </div>
+    </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+        <div>
+            <h3 style="margin:0;color:#4a2c17;">Liste des recettes</h3>
+            <p style="margin:4px 0 0;color:#7a6a5f;font-size:13px;">4 élément(s) enregistré(s).</p>
+        </div>
+                    <a href="recettes-create.html" class="app-btn">+ Nouveau</a>
+            </div>
+
+    <div class="app-card" style="padding:0;overflow-x:auto;">
+        <table class="app-table">
+            <thead>
+                <tr>
+                                            <th>date recette</th>
+                                            <th>libelle</th>
+                                            <th>montant</th>
+                                            <th>source</th>
+                                        <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                                                    <td>
+                                                                                                    02/12/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    Vente vanille grade A
+                                                            </td>
+                                                    <td>
+                                                                                                    2500000.00
+                                                            </td>
+                                                    <td>
+                                                                                                    vente
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recettes-2.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recettes/2/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recettes-2.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    04/12/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    Vente vanille standard
+                                                            </td>
+                                                    <td>
+                                                                                                    900000.00
+                                                            </td>
+                                                    <td>
+                                                                                                    vente
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recettes-3.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recettes/3/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recettes-3.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    12/11/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    Prime qualité
+                                                            </td>
+                                                    <td>
+                                                                                                    300000.00
+                                                            </td>
+                                                    <td>
+                                                                                                    bonus
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recettes-4.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recettes/4/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recettes-4.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                                    <tr>
+                                                    <td>
+                                                                                                    28/11/2026
+                                                            </td>
+                                                    <td>
+                                                                                                    Vente vanille
+                                                            </td>
+                                                    <td>
+                                                                                                    1200000.00
+                                                            </td>
+                                                    <td>
+                                                                                                    vente
+                                                            </td>
+                                                <td style="white-space:nowrap;">
+                            <a href="recettes-1.html" class="auth-link" style="margin-right:10px;">Voir</a>
+                                                            <a href="/recettes/1/edit" class="auth-link" style="margin-right:10px;color:#8b5a2b;">Éditer</a>
+                                                                                        <form method="POST" action="recettes-1.html" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                    <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                                    <input type="hidden" name="_method" value="DELETE">                                    <button type="submit" style="border:0;background:none;color:#b42318;font-weight:800;font-size:13px;cursor:pointer;">Suppr.</button>
+                                </form>
+                                                                                </td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:18px;"></div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

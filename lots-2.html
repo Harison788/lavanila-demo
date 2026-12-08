@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="active">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div class="app-card" style="max-width:760px;">
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">code lot</span>
+                <span style="text-align:right;">LOT-2026-002</span>
+            </div>
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">recolte id</span>
+                <span style="text-align:right;">4</span>
+            </div>
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">quantite</span>
+                <span style="text-align:right;">42.00</span>
+            </div>
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">qualite</span>
+                <span style="text-align:right;">grade_a</span>
+            </div>
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">date creation</span>
+                <span style="text-align:right;">2026-10-08 00:00:00</span>
+            </div>
+                    <div style="display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e8ded1;">
+                <span style="color:#7a6a5f;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;">statut</span>
+                <span style="text-align:right;">marque</span>
+            </div>
+        
+        <div style="display:flex;gap:10px;margin-top:22px;">
+                            <a class="app-btn" href="/lots/2/edit">Modifier</a>
+                        <a class="app-btn app-btn-light" href="lots.html">Retour</a>
+        </div>
+    </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

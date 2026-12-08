@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="active">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div class="app-grid app-grid-4" style="margin-bottom:18px;">
+        <div class="app-stat">
+            <span>Campagnes actives</span>
+            <strong>6</strong>
+        </div>
+        <div class="app-stat">
+            <span>Parcelles</span>
+            <strong>6</strong>
+        </div>
+        <div class="app-stat">
+            <span>Stocks critiques</span>
+            <strong>1</strong>
+        </div>
+                    <div class="app-stat">
+                <span>Lots marqués</span>
+                <strong>3</strong>
+            </div>
+            </div>
+
+    <div class="app-grid app-grid-3" style="margin-bottom:18px;">
+        <div class="app-stat">
+            <span>Rendement lots / récoltes</span>
+            <strong>53.8 %</strong>
+        </div>
+        <div class="app-stat">
+            <span>Taux de conformité</span>
+            <strong>100 %</strong>
+        </div>
+        <div class="app-stat">
+            <span>Lots bloqués avant export</span>
+            <strong>3</strong>
+        </div>
+    </div>
+
+            <div class="app-grid app-grid-3" style="margin-bottom:22px;">
+            <div class="app-stat">
+                <span>Recettes</span>
+                <strong>4 900 000 Ar</strong>
+            </div>
+            <div class="app-stat">
+                <span>Dépenses</span>
+                <strong>2 150 000 Ar</strong>
+            </div>
+            <div class="app-stat">
+                <span>Marge</span>
+                <strong>2 750 000 Ar</strong>
+            </div>
+        </div>
+    
+    <div class="app-card" style="margin-bottom:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+                <h3 style="margin:0;color:#4a2c17;">Activités récentes</h3>
+                <p style="margin:4px 0 0;color:#7a6a5f;font-size:13px;">Les dernières opérations enregistrées sur l'exploitation.</p>
+            </div>
+                            <a href="rapports.html" class="app-btn">Générer un rapport</a>
+                    </div>
+
+                    <p style="color:#7a6a5f;font-size:13px;margin:0;">Aucune activité récente.</p>
+            </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">
+
+    <title>Lavanila</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lavanila.css">
+</head>
+<body class="app-body">
+    <div class="min-h-screen">
+        <nav class="app-nav">
+    <div class="app-nav-inner">
+        <div style="display:flex;align-items:center;gap:26px;">
+            <a href="dashboard.html" class="app-brand">
+                <img src="images/lavanila-mark.svg" alt="Lavanila">
+                <span>Lavanila</span>
+            </a>
+
+            
+            <div class="app-nav-links">
+                <a href="accueil.html" class="">Accueil</a>
+                <a href="dashboard.html" class="">Tableau de bord</a>
+                <a href="notifications.html" class="">
+                    Notifications
+                                    </a>
+                                    <a href="lots.html" class="active">Lots</a>
+                    <a href="controles.html" class="">Qualité</a>
+                                                    <a href="exports.html" class="">Exports</a>
+                                                    <a href="rapports.html" class="">Rapports</a>
+                            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="app-user">
+                <span style="width:8px;height:8px;border-radius:50%;background:#e8b84b;display:inline-block;"></span>
+                <span>Responsable Exploitation</span>
+                <span style="opacity:.55;">(responsable)</span>
+            </div>
+
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="_token" value="fP5YNFAvcsO7RIlPhvcVUDruPZQo6ZODjLK4hRZA">                <button type="submit" class="app-btn app-btn-light" style="padding:8px 12px;">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+        <main class="app-main" style="padding-top:24px;">
+            <div style="margin-bottom:18px;">
+        <h3 style="margin:0;color:#4a2c17;">Lot LOT-2026-001</h3>
+        <p style="margin:5px 0 0;color:#7a6a5f;font-size:13px;">
+            Frise complète : parcelle, récolte, étapes, contrôle, marquage et export.
+        </p>
+    </div>
+
+    <div class="app-card" style="margin-bottom:18px;">
+        <div class="agile-trace">
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Parcelle</div>
+                    <strong>Parcelle Nord</strong>
+                    <p class="agile-text">PAR-001</p>
+                </div>
+            </div>
+
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Récolte</div>
+                    <strong>120.00 kg</strong>
+                    <p class="agile-text">
+                        08/10/2026
+                    </p>
+                </div>
+            </div>
+
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Étapes de transformation</div>
+                                            <ul class="agile-steps">
+                                                            <li>
+                                    <strong>Echaudage</strong>
+                                    du 08/10/2026
+                                    au 09/10/2026
+                                     — 1 jour(s)                                 </li>
+                                                            <li>
+                                    <strong>Affinage</strong>
+                                    du 10/10/2026
+                                    au 28/11/2026
+                                     — 50 jour(s)                                 </li>
+                                                    </ul>
+                                    </div>
+            </div>
+
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Contrôle qualité</div>
+                                                                        <p class="agile-text">
+                                03/12/2026
+                                — conforme (Conforme)                            </p>
+                                                            </div>
+            </div>
+
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Marquage</div>
+                                            <p class="agile-text">Lot non marqué.</p>
+                                    </div>
+            </div>
+
+            <div class="agile-trace-step">
+                <div class="agile-trace-dot"></div>
+                <div>
+                    <div class="agile-label">Export</div>
+                                            <p class="agile-text">
+                            Aucun export. Date prévisionnelle d'exportabilité :
+                                                            09/11/2026
+                                                    </p>
+                                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="lots-1.html" class="app-btn app-btn-light">Détail simple</a>
+        <a href="lots.html" class="app-btn app-btn-light">Retour à la liste</a>
+            </div>
+        </main>
+    </div>
+<script src="demo.js" defer></script>
+</body>
+</html>
